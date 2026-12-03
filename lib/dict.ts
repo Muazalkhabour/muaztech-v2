@@ -254,6 +254,7 @@ const ar = {
     filters: { systems: "أنظمة ومنصات", sites: "مواقع وتسويق" },
     visit: "شوف الموقع ←",
     code: "الكود على GitHub",
+    plan: "خطة التسويق ←",
     alts: {
       rehlati: [
         "رحلاتي: القائمة الجانبية للنظام فيها لوحة التحكم، كشف المسافرين، الشركات، والحسابات",
@@ -744,6 +745,7 @@ const en: Dict = {
     filters: { systems: "Systems & platforms", sites: "Websites & marketing" },
     visit: "Visit site →",
     code: "Code on GitHub",
+    plan: "Marketing plan →",
     alts: {
       rehlati: [
         "Rahalaty: the system's sidebar with dashboard, passenger manifest, companies, and accounting",
