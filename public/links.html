@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MUAZ TECH · روابطي</title>
+<meta name="description" content="معاذ — مبرمج ومسوّق رقمي. كل روابطي بمكان واحد.">
+<meta property="og:title" content="MUAZ TECH </>">
+<meta property="og:description" content="مبرمج ومسوّق رقمي · تسويق رقمي، مواقع وبرمجة، UX/UI">
+<meta property="og:image" content="/og.jpg">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>
+/* VOICE: فخم، هادي، شخصي
+   IDEA: بطاقة عمل رقمية، متل كرت بزنس أسود بحواف ذهبية
+   PICTURE: صورة معاذ بالمكتب تملأ أعلى الشاشة وتذوب بالغامق
+   COLOUR and TYPE: #0b0b0d / ذهبي #d4af37 #f5d77a، IBM Plex Sans Arabic
+   LAYOUT: عمود واحد للموبايل، زر رئيسي ذهبي، روابط زجاج، أيقونات سوشال */
+:root{--bg:#0b0b0d;--ink:#f4f1ea;--mut:#a39f95;--line:rgba(255,255,255,.11);--g:#d4af37;--g2:#f5d77a;--g3:#b8901f}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg)}
+body{color:var(--ink);font:16px/1.6 'IBM Plex Sans Arabic',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.page{max-width:520px;margin:0 auto;position:relative;padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+.hero{position:relative;height:min(118vw,560px);overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block;filter:saturate(.95)}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,13,.15) 0%,rgba(11,11,13,0) 30%,rgba(11,11,13,.55) 62%,var(--bg) 97%)}
+.share{position:absolute;top:calc(14px + env(safe-area-inset-top));left:14px;z-index:3;width:46px;height:46px;border-radius:50%;border:1px solid rgba(245,215,122,.45);background:rgba(11,11,13,.45);backdrop-filter:blur(10px);display:grid;place-items:center;cursor:pointer;color:var(--g2)}
+.share svg{width:20px;height:20px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;padding:10px 20px;border-radius:30px;background:#1b1b1f;border:1px solid rgba(212,175,55,.5);color:var(--g2);font-size:14px;transition:.25s;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.id{position:relative;z-index:2;margin-top:-130px;text-align:center;padding:0 20px}
+.logo{direction:ltr;font-weight:700;font-size:34px;letter-spacing:.5px;line-height:1.1}
+.logo i{font-style:normal;color:var(--g)}
+.role{margin:8px 0 0;font-size:17px;font-weight:500}
+.role b{background:linear-gradient(180deg,#fff4c2,var(--g2) 45%,var(--g));-webkit-background-clip:text;color:transparent}
+.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 0}
+.tags span{font-size:13px;padding:4px 12px;border-radius:20px;border:1px solid rgba(212,175,55,.4);color:var(--g2);background:rgba(212,175,55,.07)}
+.soc{display:flex;justify-content:center;gap:10px;margin:20px 0 6px}
+.soc a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);transition:.2s}
+.soc a:hover,.soc a:focus-visible{border-color:var(--g);color:var(--g2);outline:none}
+.soc svg{width:21px;height:21px}
+.list{padding:16px 18px 0;display:grid;gap:12px}
+.cta{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;border-radius:20px;text-decoration:none;color:#0b0b0d;background:linear-gradient(180deg,var(--g2),var(--g) 60%,var(--g3));box-shadow:0 12px 34px rgba(212,175,55,.3);font-weight:700;font-size:18px}
+.cta small{display:block;font-weight:500;font-size:13px;opacity:.75}
+.cta .arr{width:40px;height:40px;border-radius:50%;background:rgba(11,11,13,.12);display:grid;place-items:center;flex:none}
+.row{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;text-decoration:none;color:var(--ink);background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(245,215,122,.18);transition:border-color .2s,transform .2s;min-height:68px}
+.row:hover,.row:focus-visible{border-color:rgba(212,175,55,.6);outline:none}
+.row:active{transform:scale(.99)}
+.ic{width:42px;height:42px;flex:none;border-radius:12px;display:grid;place-items:center;border:1px solid rgba(212,175,55,.45);background:radial-gradient(circle at 30% 25%,rgba(212,175,55,.25),#0e0e10 75%);color:var(--g2)}
+.ic svg{width:21px;height:21px}
+.row b{display:block;font-size:16px}.row small{color:var(--mut);font-size:13px}
+.row .go{margin-inline-start:auto;color:var(--mut);flex:none}
+.sec{margin:22px 0 2px;font-size:13px;color:var(--mut);padding-inline-start:4px}
+svg.l{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.foot{text-align:center;margin-top:30px;color:var(--mut);font-size:13px}
+.foot .logo{font-size:16px;display:inline-block;margin-bottom:4px}
+@media (prefers-reduced-motion:no-preference){.id,.list>*{animation:up .5s both}.list>*:nth-child(2){animation-delay:.05s}.list>*:nth-child(3){animation-delay:.1s}.list>*:nth-child(4){animation-delay:.15s}.list>*:nth-child(5){animation-delay:.2s}}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+
+/* ===== motion ===== */
+#dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.page>*{position:relative;z-index:2}
+@media (prefers-reduced-motion:no-preference){
+ .hero img{animation:kb 18s ease-in-out infinite alternate;transform-origin:50% 30%}
+ @keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12) translateY(-10px)}}
+ .logo{background:linear-gradient(100deg,#fff 0 40%,#fff6d6 48%,#fff 56% 100%);background-size:250% 100%;-webkit-background-clip:text;animation:shine 5s ease-in-out infinite}
+ .id .logo{color:transparent}.id .logo i{-webkit-text-fill-color:var(--g)}
+ @keyframes shine{0%,60%{background-position:120% 0}100%{background-position:-20% 0}}
+ .cta{position:relative;overflow:hidden}
+ .cta::after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:sweep 3.2s ease-in-out infinite}
+ @keyframes sweep{0%,55%{left:-60%}100%{left:130%}}
+ .cta .arr{animation:nudge 1.6s ease-in-out infinite}
+ @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-5px)}}
+ .cta{animation:up .5s both,glow 2.8s ease-in-out infinite .6s}
+ @keyframes glow{0%,100%{box-shadow:0 12px 34px rgba(212,175,55,.3)}50%{box-shadow:0 12px 46px rgba(212,175,55,.6)}}
+ .row{position:relative;overflow:hidden}
+ .row::before{content:'';position:absolute;inset:-1px;border-radius:18px;padding:1px;background:conic-gradient(from var(--a,0deg),transparent 0 75%,rgba(245,215,122,.9) 85%,transparent 95%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s}
+ .row:hover::before,.row:focus-visible::before{opacity:1;animation:spin 2.2s linear infinite}
+ @property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
+ @keyframes spin{to{--a:360deg}}
+ .row:hover .ic,.row:focus-visible .ic{transform:rotate(-8deg) scale(1.08);box-shadow:0 0 18px rgba(212,175,55,.5)}
+ .ic{transition:transform .3s,box-shadow .3s}
+ .soc a{animation:pop .5s both}
+ .soc a:nth-child(1){animation-delay:.25s}.soc a:nth-child(2){animation-delay:.32s}.soc a:nth-child(3){animation-delay:.39s}.soc a:nth-child(4){animation-delay:.46s}.soc a:nth-child(5){animation-delay:.53s}
+ @keyframes pop{from{opacity:0;transform:scale(.6)}}
+ .tags span{animation:up .5s both}.tags span:nth-child(2){animation-delay:.08s}.tags span:nth-child(3){animation-delay:.16s}.tags span:nth-child(4){animation-delay:.24s}
+ .row{opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s,border-color .2s}
+ .row.in{opacity:1;transform:none}
+}
+
+/* links-first layout */
+.page{padding-top:calc(34px + env(safe-area-inset-top))}
+.share{position:absolute;top:calc(14px + env(safe-area-inset-top));left:14px}
+.id{margin-top:0}
+.ava{width:112px;height:112px;margin:0 auto 12px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,#b8901f,#f5d77a,#d4af37,#b8901f);box-shadow:0 0 30px rgba(212,175,55,.35)}
+.ava img{width:100%;height:100%;border-radius:50%;display:block;background:#0b0b0d;object-fit:cover}
+@media (prefers-reduced-motion:no-preference){.ava{animation:ring 6s linear infinite}@keyframes ring{to{filter:hue-rotate(0deg)}}.ava{background-size:200% 200%}}
+.logo{font-size:26px}
+.role{font-size:15px;margin-top:4px}
+.soc{margin:14px 0 4px}.soc a{width:42px;height:42px}
+.list{padding-top:14px;gap:10px}
+.row{min-height:58px;padding:10px 14px}
+.row b{font-size:16px;font-weight:700}
+.cta{padding:16px 20px;font-size:17px}
+.sec{margin:10px 0 0}
+.hero{display:none}
+</style>
+</head>
+<body>
+<canvas id="dust" aria-hidden="true"></canvas>
+<main class="page">
+  <button class="share" id="share" aria-label="شارك الصفحة"><svg class="l" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>
+
+  <section class="id">
+    <div class="ava"><img src="/images/muaz-round.png" alt="معاذ" width="112" height="112"></div>
+    <div class="logo"><i>M</i>UAZ <i>T</i>ECH <i>&lt;/&gt;</i></div>
+    <p class="role">معاذ · <b>مبرمج ومسوّق رقمي</b></p>
+    <nav class="soc" aria-label="حساباتي">
+      <a href="https://instagram.com/muaztech_mz" aria-label="Instagram"><svg class="l" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a>
+      <a href="https://www.tiktok.com/@muaztech_mz" aria-label="TikTok"><svg class="l" viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 2.6 2.3 4.3 5 4.5"/></svg></a>
+      <a href="https://snapchat.com/t/wUaeqacS" aria-label="Snapchat"><svg class="l" viewBox="0 0 24 24"><path d="M12 3c3 0 5 2.2 5 5v2.5l1.8.6c.5.2.5.8 0 1l-1.9.8c.6 1.6 1.8 2.6 3.1 3-.3.8-1.4 1-2.6 1.1-.3.8-.5 1.5-1.4 1.3-1.2-.3-2.4.2-3.3 1-.8.6-1.6.6-2.4 0-.9-.8-2.1-1.3-3.3-1-.9.2-1.1-.5-1.4-1.3-1.2-.1-2.3-.3-2.6-1.1 1.3-.4 2.5-1.4 3.1-3l-1.9-.8c-.5-.2-.5-.8 0-1l1.8-.6V8c0-2.8 2-5 5-5z"/></svg></a>
+      <a href="https://www.facebook.com/muaz.alkhabour" aria-label="Facebook"><svg class="l" viewBox="0 0 24 24"><path d="M14 8h2.5V4.5H14A4 4 0 0 0 10 8.5V11H7.5v3.5H10V21h3.5v-6.5H16l.5-3.5h-3V8.8c0-.5.3-.8.5-.8z"/></svg></a>
+      <a href="https://github.com/Muazalkhabour" aria-label="GitHub"><svg class="l" viewBox="0 0 24 24"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6.2 0C6.6 2.8 5.6 3.1 5.6 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.2 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+    </nav>
+  </section>
+
+  <section class="list">
+    <a class="cta" href="/consultation">
+      <span>اطلب استشارة لمشروعك</span>
+      <span class="arr"><svg class="l" viewBox="0 0 24 24" width="20" height="20"><path d="M15 6l-6 6 6 6"/></svg></span>
+    </a>
+
+    <a class="row" href="https://wa.me/905356577992?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%85%D8%B9%D8%A7%D8%B0%20%F0%9F%91%8B">
+      <span class="ic"><svg class="l" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.7 7.1L4 20l1-4.1A8 8 0 1 1 20 12z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.3-1.8-1-.9.7a4 4 0 0 1-2.2-2.2l.7-.9-1-1.8z"/></svg></span>
+      <span><b>واتساب</b></span>
+      <svg class="l go" viewBox="0 0 24 24" width="18" height="18"><path d="M15 6l-6 6 6 6"/></svg>
+    </a>
+
+    <a class="row" href="/">
+      <span class="ic"><svg class="l" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+      <span><b>الموقع الرسمي</b></span>
+      <svg class="l go" viewBox="0 0 24 24" width="18" height="18"><path d="M15 6l-6 6 6 6"/></svg>
+    </a>
+
+    <a class="row" href="https://instagram.com/muaztech_mz">
+      <span class="ic"><svg class="l" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg></span>
+      <span><b>سلاسل التسويق الرقمي</b></span>
+      <svg class="l go" viewBox="0 0 24 24" width="18" height="18"><path d="M15 6l-6 6 6 6"/></svg>
+    </a>
+
+    <a class="row" id="vcard" href="#">
+      <span class="ic"><svg class="l" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16.5a3.4 3.4 0 0 1 6.4 0M14 10h4M14 13.5h3"/></svg></span>
+      <span><b>احفظ رقمي</b></span>
+      <svg class="l go" viewBox="0 0 24 24" width="18" height="18"><path d="M12 5v12M7 12l5 5 5-5"/></svg>
+    </a>
+
+    <p class="sec">من شغلي</p>
+    <a class="row" href="https://hayaturkey-travel.vercel.app">
+      <span class="ic"><svg class="l" viewBox="0 0 24 24"><path d="M2 16l20-6-3-3-6 2-6-4-2 1 4 4-4 1-2-1-1 1z"/><path d="M3 21h18"/></svg></span>
+      <span><b>Hayaturkey Travel</b></span>
+      <svg class="l go" viewBox="0 0 24 24" width="18" height="18"><path d="M15 6l-6 6 6 6"/></svg>
+    </a>
+    <a class="row" href="https://chicken-plus-site.vercel.app">
+      <span class="ic"><svg class="l" viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2 1-3 4-3 7h3"/></svg></span>
+      <span><b>Chicken Plus</b></span>
+      <svg class="l go" viewBox="0 0 24 24" width="18" height="18"><path d="M15 6l-6 6 6 6"/></svg>
+    </a>
+  </section>
+
+  <footer class="foot">
+    <div class="logo"><i style="font-style:normal;color:var(--g)">M</i>UAZ <i style="font-style:normal;color:var(--g)">T</i>ECH <i style="font-style:normal;color:var(--g)">&lt;/&gt;</i></div>
+    <div>تسويق رقمي · برمجة · UX/UI</div>
+  </footer>
+</main>
+<div class="toast" id="toast">انتسخ الرابط</div>
+
+<script>
+{
+  const vcf = ['BEGIN:VCARD','VERSION:3.0','N:;Muaz;;;','FN:Muaz — MUAZ TECH','ORG:MUAZ TECH','TITLE:مبرمج ومسوّق رقمي','TEL;TYPE=CELL:+905356577992','URL:' + location.origin,'X-SOCIALPROFILE;TYPE=instagram:https://instagram.com/muaztech_mz','END:VCARD'].join('\n');
+  const v = document.getElementById('vcard');
+  v.href = 'data:text/vcard;charset=utf-8,' + encodeURIComponent(vcf);
+  v.setAttribute('download', 'MUAZ-TECH.vcf');
+
+  // غبار ذهبي متحرك
+  const c = document.getElementById('dust'), x = c.getContext('2d');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W, H, P = [];
+  const size = () => { const d = Math.min(devicePixelRatio || 1, 2); W = c.width = innerWidth * d; H = c.height = innerHeight * d; P = Array.from({length: Math.round(innerWidth / 9)}, () => ({x: Math.random()*W, y: Math.random()*H, r: (Math.random()*1.6+.4)*d, v: (Math.random()*.25+.08)*d, o: Math.random()*.6+.2, t: Math.random()*6})); };
+  size(); addEventListener('resize', size);
+  const tick = () => { x.clearRect(0,0,W,H); for (const p of P){ p.y -= p.v; p.t += .02; if (p.y < -5){ p.y = H + 5; p.x = Math.random()*W; } x.globalAlpha = p.o * (.6 + .4*Math.sin(p.t)); x.fillStyle = '#f5d77a'; x.beginPath(); x.arc(p.x + Math.sin(p.t)*4, p.y, p.r, 0, 7); x.fill(); } if (!calm) requestAnimationFrame(tick); };
+  tick();
+  // الروابط بتطلع وحدة وحدة لما توصلها
+  const rows = [...document.querySelectorAll('.row')];
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ setTimeout(() => e.target.classList.add('in'), rows.indexOf(e.target)*90); io.unobserve(e.target); } }), {threshold: .15});
+  rows.forEach(r => io.observe(r));
+  const toast = document.getElementById('toast');
+  const say = t => { toast.textContent = t; toast.classList.add('on'); setTimeout(() => toast.classList.remove('on'), 1800); };
+  document.getElementById('share').addEventListener('click', async () => {
+    const data = {title: 'MUAZ TECH </>', text: 'معاذ — مبرمج ومسوّق رقمي', url: location.href};
+    try { if (navigator.share) { await navigator.share(data); return; } } catch (e) { return; }
+    try { await navigator.clipboard.writeText(location.href); say('انتسخ الرابط'); } catch (e) { say(location.href); }
+  });
+}
+</script>
+</body>
+</html>
