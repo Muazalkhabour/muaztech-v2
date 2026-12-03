@@ -272,6 +272,10 @@ const ar = {
         "حياة تورك: الواجهة الرئيسية «اكتشف جمال تركيا» مع زري واتساب واتصال مباشر",
         "حياة تورك: كرت رحلة بورصة الخضراء بالتلفريك بسعر ٤٠٠ ليرة مع زر احجز الآن",
       ],
+      abaq: [
+        "عَبَق: الواجهة الرئيسية بصورة قنينة عنبر وزر اكتشف عطرك",
+        "عَبَق: نتيجة اكتشف عطرك فيها عطرين مع نسبة التطابق وزر أضف للسلة",
+      ],
     },
     items: {
       rehlati: {
@@ -308,6 +312,13 @@ const ar = {
         type: "موقع شركة سياحة",
         summary: "موقع لشركة سياحة بتركيا: رحلات يومية، سيارة مع سائق، فنادق، وبرامج شهر عسل.",
         did: ["موقع ومتجر إلكتروني للرحلات والعروض", "إدارة حملات التسويق الرقمي", "تواصل مباشر عالواتساب", "عربي وأكتر من لغة"],
+      },
+      abaq: {
+        name: "عَبَق",
+        sub: "متجر عطور · مشروع تجريبي",
+        type: "متجر إلكتروني + أدوات تسويق",
+        summary: "متجر عطور تجريبي بيساعد الزبون يختار وبيطلب عالواتساب، وصاحب المتجر بيديره من Google Sheets بدون كود.",
+        did: ["«اكتشف عطرك» بـ 5 أسئلة", "علبة هدية وكوبونات خصم", "طلب عالواتساب برقم طلب", "لوحة تحكم بـ Google Sheets"],
       },
     },
     reviews: {
@@ -751,6 +762,10 @@ const en: Dict = {
         "Hayat Turk: the hero \u201cDiscover the beauty of Turkey\u201d with WhatsApp and direct-call buttons",
         "Hayat Turk: a Bursa day-trip card with the cable car, priced at 400 lira, with a Book now button",
       ],
+      abaq: [
+        "Abaq: the hero with an amber perfume bottle and a Find your scent button",
+        "Abaq: the Find your scent result with two perfumes, a match score, and Add to cart buttons",
+      ],
     },
     items: {
       rehlati: {
@@ -787,6 +802,13 @@ const en: Dict = {
         type: "Travel agency website",
         summary: "A travel agency site in Turkey: day trips, car with driver, hotels, and honeymoon packages.",
         did: ["Website and online store for trips and offers", "Digital marketing campaign management", "Direct WhatsApp contact", "Arabic plus more languages"],
+      },
+      abaq: {
+        name: "Abaq",
+        sub: "Perfume store · demo project",
+        type: "Online store + marketing tools",
+        summary: "A demo perfume store that helps shoppers choose and order on WhatsApp, while the owner runs it from Google Sheets with no code.",
+        did: ["A 5-question scent finder", "Gift box builder and discount codes", "WhatsApp orders with order numbers", "Google Sheets admin panel"],
       },
     },
     reviews: {

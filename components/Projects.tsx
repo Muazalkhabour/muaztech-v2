@@ -56,6 +56,15 @@ const PROJECTS: ProjectMeta[] = [
     bg: "radial-gradient(80% 70% at 50% 30%, rgba(40,170,200,0.26), #0e0e10 75%)",
     live: "https://hayaturkey-travel.vercel.app",
   },
+  {
+    id: "abaq",
+    kind: "sites",
+    tags: ["HTML", "JavaScript", "Google Sheets", "Apps Script"],
+    shots: ["/projects/abaq-1.webp", "/projects/abaq-2.webp"],
+    bg: "radial-gradient(80% 70% at 50% 30%, rgba(226,196,143,0.26), #0e0e10 75%)",
+    live: "https://abaq-store-bay.vercel.app",
+    code: "https://github.com/Muazalkhabour/abaq-store",
+  },
 ];
 
 /** Drawn calendar screen for projects without public screenshots. */
