@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>حاسبة ميزانية الإعلان · MUAZ TECH</title>
+<meta name="description" content="احسب تقريبياً شو ممكن تجيبلك ميزانية إعلانك: ظهور، نقرات، رسائل أو مبيعات.">
+<meta property="og:title" content="حاسبة ميزانية الإعلان · MUAZ TECH </>">
+<meta property="og:image" content="/og.jpg">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="icon" href="/favicon.ico">
+<style>
+@font-face{font-family:'IBM Plex Sans Arabic';font-weight:400;font-display:swap;src:url(/fonts/plex-arabic-400.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'IBM Plex Sans Arabic';font-weight:400;font-display:swap;src:url(/fonts/plex-latin-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans Arabic';font-weight:500;font-display:swap;src:url(/fonts/plex-arabic-500.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'IBM Plex Sans Arabic';font-weight:500;font-display:swap;src:url(/fonts/plex-latin-500.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans Arabic';font-weight:700;font-display:swap;src:url(/fonts/plex-arabic-700.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'IBM Plex Sans Arabic';font-weight:700;font-display:swap;src:url(/fonts/plex-latin-700.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
+<style>
+:root{--bg:#0b0b0d;--ink:#f4f1ea;--mut:#a39f95;--line:rgba(255,255,255,.11);--g:#d4af37;--g2:#f5d77a;--g3:#b8901f}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg)}
+body{color:var(--ink);font:15px/1.6 'IBM Plex Sans Arabic',sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;background:radial-gradient(700px 500px at 90% -10%,rgba(212,175,55,.16),transparent 60%),radial-gradient(600px 500px at -10% 110%,rgba(212,175,55,.1),transparent 60%),var(--bg);min-height:100vh}
+.wrap{max-width:560px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(36px + env(safe-area-inset-bottom))}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{direction:ltr;font-weight:700;font-size:17px;letter-spacing:.3px;color:#fff;text-decoration:none}.logo i{font-style:normal;color:var(--g)}
+.back{font-size:13px;color:var(--g2);text-decoration:none;border:1px solid rgba(212,175,55,.4);padding:5px 14px;border-radius:30px}
+h1{font-size:26px;line-height:1.25;margin:22px 0 6px;background:linear-gradient(180deg,#fff 30%,var(--g2) 80%,var(--g));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mut);margin:0 0 18px;font-size:14px}
+.card{border-radius:22px;padding:16px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(245,215,122,.22);margin-bottom:12px}
+.card h2{font-size:15px;margin:0 0 12px;color:var(--g2)}
+label{display:block;font-size:13px;color:var(--mut);margin:0 0 6px}
+.f{margin-bottom:14px}.f:last-child{margin-bottom:0}
+input[type=number]{width:100%;height:46px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:#fff;font:500 16px 'IBM Plex Sans Arabic',sans-serif;padding:0 14px;direction:ltr;text-align:right}
+input:focus{outline:none;border-color:var(--g)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{flex:1 1 auto;min-height:44px;padding:0 14px;border-radius:30px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:500 14px 'IBM Plex Sans Arabic',sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{border-color:var(--g);background:rgba(212,175,55,.14);color:var(--g2)}
+.chip:focus-visible{outline:2px solid var(--g2)}
+.ex{display:inline-block;font-size:11px;color:#0b0b0d;background:var(--g2);border-radius:10px;padding:0 8px;margin-inline-start:6px;vertical-align:2px}
+.note{font-size:12px;color:var(--mut);margin:8px 0 0}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:30px;text-decoration:none;font:700 15px 'IBM Plex Sans Arabic',sans-serif;border:0;cursor:pointer;width:100%}
+.btn.gold{color:#0b0b0d;background:linear-gradient(180deg,var(--g2),var(--g) 60%,var(--g3));box-shadow:0 10px 30px rgba(212,175,55,.3)}
+.btn.ghost{color:var(--g2);background:transparent;border:1px solid rgba(212,175,55,.45);margin-top:10px}
+.foot{text-align:center;color:var(--mut);font-size:12px;margin-top:24px}
+@media (prefers-reduced-motion:no-preference){.card{animation:up .5s both}.card:nth-child(2){animation-delay:.06s}.card:nth-child(3){animation-delay:.12s}@keyframes up{from{opacity:0;transform:translateY(10px)}}}
+
+.out{position:sticky;top:8px;z-index:3;border-color:rgba(212,175,55,.45);background:linear-gradient(160deg,rgba(40,33,14,.92),rgba(14,14,16,.94));backdrop-filter:blur(12px)}
+.big{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.big b{font-size:34px;line-height:1.1;direction:ltr;background:linear-gradient(180deg,#fff4c2,var(--g2) 45%,var(--g));-webkit-background-clip:text;background-clip:text;color:transparent}
+.big span{font-size:14px;color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.grid div{border-radius:14px;padding:8px 10px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.grid small{display:block;font-size:12px;color:var(--mut)}
+.grid b{font-size:16px;direction:ltr;display:inline-block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tag{font-size:12px;color:var(--g2);margin-top:8px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top">
+    <a class="logo" href="/links"><i>M</i>UAZ <i>T</i>ECH <i>&lt;/&gt;</i></a>
+    <a class="back" href="/links">كل الروابط</a>
+  </div>
+
+  <h1>حاسبة ميزانية الإعلان</h1>
+  <p class="lead">حط ميزانيتك وهدفك، وشوف تقريبياً شو ممكن تجيبلك. الأرقام تقديرية، والحقيقية بتختلف حسب مجالك وإعلانك.</p>
+
+  <section class="card out" aria-live="polite">
+    <div class="big"><span id="rLabel">رسائل متوقعة</span><b id="rMain">0</b></div>
+    <div class="grid">
+      <div><small>الميزانية الكاملة</small><b id="rTotal">$0</b></div>
+      <div><small>تكلفة النتيجة</small><b id="rCpr">$0</b></div>
+      <div><small>مرات الظهور</small><b id="rImp">0</b></div>
+      <div><small>النقرات</small><b id="rClk">0</b></div>
+      <div id="revBox" hidden><small>مبيعات تقديرية</small><b id="rRev">$0</b></div>
+      <div id="roasBox" hidden><small>كل دولار بيرجع</small><b id="rRoas">0</b></div>
+    </div>
+    <p class="tag">تقديري · مبني على الافتراضات تحت</p>
+  </section>
+
+  <section class="card">
+    <h2>ميزانيتك</h2>
+    <div class="two">
+      <div class="f"><label for="daily">باليوم ($)</label><input id="daily" type="number" inputmode="decimal" min="1" value="10"></div>
+      <div class="f"><label for="days">كم يوم</label><input id="days" type="number" inputmode="numeric" min="1" value="30"></div>
+    </div>
+    <div class="f">
+      <label>شو هدفك؟</label>
+      <div class="chips" id="goals">
+        <button class="chip" data-g="reach" aria-pressed="false">وصول</button>
+        <button class="chip" data-g="visits" aria-pressed="false">زيارات</button>
+        <button class="chip" data-g="msgs" aria-pressed="true">رسائل</button>
+        <button class="chip" data-g="sales" aria-pressed="false">مبيعات</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>الافتراضات <span class="ex">مثال</span></h2>
+    <div class="two">
+      <div class="f"><label for="cpm">تكلفة 1000 ظهور ($)</label><input id="cpm" type="number" inputmode="decimal" min="0.1" step="0.1" value="5"></div>
+      <div class="f"><label for="ctr">نسبة النقر %</label><input id="ctr" type="number" inputmode="decimal" min="0" step="0.1" value="1.2"></div>
+      <div class="f" id="convF"><label for="conv">من النقرات بيبعت/بيشتري %</label><input id="conv" type="number" inputmode="decimal" min="0" step="0.1" value="8"></div>
+      <div class="f" id="aovF" hidden><label for="aov">متوسط قيمة الطلب ($)</label><input id="aov" type="number" inputmode="decimal" min="0" value="40"></div>
+    </div>
+    <p class="note">هالأرقام مثال للبداية بس. غيّرها حسب مجالك، أو إذا عندك أرقام من إعلانات قديمة حطها.</p>
+  </section>
+
+  <a class="btn gold" href="/consultation">بدك خطة حقيقية لإعلانك؟ اطلب استشارة</a>
+  <a class="btn ghost" id="wa" href="#">ابعتلي النتيجة عالواتساب</a>
+
+  <p class="foot">MUAZ TECH &lt;/&gt; · تسويق رقمي وبرمجة</p>
+</main>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const conv0 = {visits: 0, msgs: 8, sales: 2};
+  const labels = {reach: 'مرة ظهور متوقعة', visits: 'زيارة متوقعة', msgs: 'رسائل متوقعة', sales: 'طلبات متوقعة'};
+  let goal = 'msgs';
+  const n = (v, d = 0) => Number(v).toLocaleString('en-US', {maximumFractionDigits: d});
+  const num = id => Math.max(0, parseFloat($(id).value) || 0);
+  let last = {};
+  const calc = () => {
+    const total = num('daily') * num('days');
+    const imp = num('cpm') > 0 ? total / num('cpm') * 1000 : 0;
+    const clk = imp * num('ctr') / 100;
+    let res, cpr;
+    if (goal === 'reach') { res = imp; cpr = num('cpm'); }
+    else if (goal === 'visits') { res = clk; cpr = res ? total / res : 0; }
+    else { res = clk * num('conv') / 100; cpr = res ? total / res : 0; }
+    $('rLabel').textContent = labels[goal];
+    $('rMain').textContent = n(res);
+    $('rTotal').textContent = '$' + n(total);
+    $('rCpr').textContent = goal === 'reach' ? '$' + n(cpr, 2) + ' /1000' : '$' + n(cpr, 2);
+    $('rImp').textContent = n(imp);
+    $('rClk').textContent = n(clk);
+    const sales = goal === 'sales';
+    $('revBox').hidden = $('roasBox').hidden = $('aovF').hidden = !sales;
+    $('convF').hidden = goal === 'reach' || goal === 'visits';
+    const rev = res * num('aov');
+    $('rRev').textContent = '$' + n(rev);
+    $('rRoas').textContent = total ? '$' + n(rev / total, 2) : '$0';
+    last = {total, res, cpr, rev};
+  };
+  document.querySelectorAll('input').forEach(i => i.addEventListener('input', calc));
+  $('goals').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    goal = b.dataset.g;
+    document.querySelectorAll('#goals .chip').forEach(c => c.setAttribute('aria-pressed', c === b));
+    if (conv0[goal] !== undefined && goal !== 'visits') $('conv').value = conv0[goal];
+    calc();
+  });
+  $('wa').addEventListener('click', e => {
+    e.preventDefault();
+    const t = `مرحبا معاذ، جربت حاسبة الإعلان:\nالميزانية: $${n(last.total)} (${num('daily')}$ × ${num('days')} يوم)\nالهدف: ${document.querySelector('#goals [aria-pressed=true]').textContent}\nالنتيجة التقديرية: ${n(last.res)} ${labels[goal]}\nبدي خطة حقيقية لإعلاني.`;
+    window.open('https://wa.me/905356577992?text=' + encodeURIComponent(t), '_blank');
+  });
+  calc();
+}
+</script>
+</body>
+</html>
