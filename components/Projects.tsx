@@ -15,6 +15,7 @@ type ProjectMeta = {
   bg?: string;
   live?: string;
   code?: string;
+  plan?: string;
 };
 
 const PROJECTS: ProjectMeta[] = [
@@ -64,6 +65,7 @@ const PROJECTS: ProjectMeta[] = [
     bg: "radial-gradient(80% 70% at 50% 30%, rgba(226,196,143,0.26), #0e0e10 75%)",
     live: "https://abaq-store-bay.vercel.app",
     code: "https://github.com/Muazalkhabour/abaq-store",
+    plan: "https://abaq-store-bay.vercel.app/campaign.html",
   },
 ];
 
@@ -139,9 +141,10 @@ export function Projects({ lang }: { lang: Lang }) {
                   <div className="chips" dir="ltr">
                     {m.tags.map((tag) => <span key={tag} className="chip">{tag}</span>)}
                   </div>
-                  {(m.live || m.code) && (
+                  {(m.live || m.plan || m.code) && (
                     <div className="project__links">
                       {m.live && <a href={m.live} target="_blank" rel="noopener noreferrer">{P.visit}</a>}
+                      {m.plan && <a href={m.plan} target="_blank" rel="noopener noreferrer">{P.plan}</a>}
                       {m.code && <a href={m.code} target="_blank" rel="noopener noreferrer" className="muted-link">{P.code}</a>}
                     </div>
                   )}
