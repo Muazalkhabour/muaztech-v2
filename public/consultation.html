@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اطلب استشارة · MUAZ TECH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>
+/* VOICE: فخم، هادي، واثق، متل استقبال مكتب خاص
+   IDEA: ملف مشروع بيتعبّى خطوة خطوة، متل بطاقة استلام عند مكتب استشارات
+   PICTURE: الفورم نفسه بكرت زجاج غامق، وشريط تقدّم ذهبي فوقه
+   COLOUR and TYPE: غامق #0b0b0d، ذهبي #d4af37 / #f5d77a، IBM Plex Sans Arabic
+   LAYOUT: عمود واحد هادي، خطوة وحدة بالشاشة، أزرار كبيرة للموبايل */
+:root{color-scheme:dark;--bg:#0b0b0d;--card:#121215;--ink:#f4f1ea;--mut:#a39f95;--line:rgba(255,255,255,.12);--g:#d4af37;--g2:#f5d77a;--g3:#b8901f}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:radial-gradient(900px 600px at 85% -10%,rgba(212,175,55,.18),transparent 60%),radial-gradient(700px 500px at -10% 110%,rgba(212,175,55,.12),transparent 60%),var(--bg);color:var(--ink);font:16px/1.6 'IBM Plex Sans Arabic',system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+.wrap{max-width:640px;margin:0 auto;padding:28px 18px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
+.logo{direction:ltr;font-weight:700;font-size:20px;letter-spacing:.5px}.logo i{font-style:normal;color:var(--g)}
+.wa{color:var(--mut);font-size:14px;text-decoration:none;direction:ltr}
+h1{font-size:clamp(30px,6vw,42px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+h1 span{background:linear-gradient(180deg,#fff4c2,var(--g2) 45%,var(--g));-webkit-background-clip:text;color:transparent}
+.lead{color:var(--mut);margin:0 0 22px}
+.prog{display:flex;gap:6px;margin:0 0 8px}.prog i{flex:1;height:6px;border-radius:4px;background:rgba(255,255,255,.12);transition:background .3s}
+.prog i.on{background:linear-gradient(90deg,var(--g),var(--g2));box-shadow:0 0 10px rgba(212,175,55,.5)}
+.stepn{font-size:13px;color:var(--mut);margin-bottom:14px}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:24px;padding:26px 22px;box-shadow:inset 0 1px 0 rgba(245,215,122,.25),0 30px 60px rgba(0,0,0,.45)}
+.step{display:none}.step.show{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.step.show{animation:none}}
+h2{font-size:24px;margin:0 0 4px}.hint{color:var(--mut);font-size:14px;margin:0 0 18px}
+.opts{display:grid;gap:12px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;padding:16px;border-radius:18px;border:1.5px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);font:inherit;text-align:right;cursor:pointer;min-height:64px;transition:border-color .2s,background .2s}
+.opt:hover{border-color:rgba(212,175,55,.5)}
+.opt[aria-pressed=true]{border-color:var(--g);background:rgba(212,175,55,.1);box-shadow:0 0 0 3px rgba(212,175,55,.15)}
+.opt svg{flex:none;width:34px;height:34px;stroke:var(--g2);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.opt b{display:block;font-size:17px}.opt small{color:var(--mut);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{padding:11px 18px;border-radius:30px;border:1.5px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);font:inherit;font-size:15px;cursor:pointer;min-height:44px}
+.chip[aria-pressed=true]{border-color:var(--g);background:rgba(212,175,55,.14);color:var(--g2)}
+.grp{margin-bottom:20px}.grp>p{margin:0 0 10px;font-weight:700;font-size:15px}
+label{display:block;font-weight:700;font-size:15px;margin:0 0 6px}
+label .req{color:var(--g)}label .opt-l{color:var(--mut);font-weight:500;font-size:13px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:rgba(0,0,0,.35);border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;outline:none;transition:border-color .2s}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus,.opt:focus-visible,.chip:focus-visible,.btn:focus-visible{border-color:var(--g);box-shadow:0 0 0 3px rgba(212,175,55,.25);outline:none}
+input.bad,textarea.bad,select.bad{border-color:#c9a227;background:rgba(212,175,55,.08)}
+.err{color:var(--g2);font-size:13px;margin-top:6px;min-height:0}
+.field{margin-bottom:16px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:520px){.row2{grid-template-columns:minmax(0,1fr)}}
+.ltr{direction:ltr;text-align:left}
+.nav{display:flex;gap:12px;margin-top:22px}
+.btn{flex:1;min-height:54px;border-radius:16px;border:0;font:inherit;font-weight:700;font-size:17px;cursor:pointer}
+.btn.pri{background:linear-gradient(180deg,var(--g2),var(--g) 60%,var(--g3));color:#0b0b0d;box-shadow:0 10px 30px rgba(212,175,55,.3)}
+.btn.sec{flex:0 0 auto;padding:0 22px;background:transparent;color:var(--mut);border:1.5px solid var(--line)}
+.btn[hidden]{display:none}
+.btn[disabled]{opacity:.6;cursor:wait}
+.sum{display:grid;gap:10px;margin:0 0 6px}
+.sum div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.sum dt{color:var(--mut);flex:none}.sum dd{margin:0;text-align:left;overflow-wrap:anywhere}
+.done{text-align:center;padding:10px 0}
+.seal{width:96px;height:96px;margin:0 auto 18px;border-radius:50%;border:3px solid var(--g);display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 25%,rgba(212,175,55,.35),#0e0e10 70%);box-shadow:0 0 50px rgba(212,175,55,.35)}
+.seal svg{width:44px;height:44px;stroke:var(--g2);fill:none;stroke-width:2.2}
+.wabtn{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;margin-top:18px}
+.note{color:var(--mut);font-size:13px;margin-top:14px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;color:var(--mut);font-size:13px;margin-top:22px}
+.trust span::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--g);margin-inline-end:7px;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="logo"><i>M</i>UAZ <i>T</i>ECH <i>&lt;/&gt;</i></div>
+    <a class="wa" href="https://wa.me/905356577992">+90 535 657 79 92</a>
+  </div>
+  <h1>اطلب <span>استشارة</span> لمشروعك</h1>
+  <p class="lead">تسويق رقمي وبرمجة. جاوب على كم سؤال قصير، وبرجعلك بخطة مناسبة لمشروعك.</p>
+
+  <div class="prog" id="prog"></div>
+  <div class="stepn" id="stepn"></div>
+
+  <form class="card" id="f" novalidate>
+    <!-- 1 -->
+    <section class="step" data-s="1">
+      <h2>شو بتحتاج؟</h2><p class="hint">اختار الأقرب لمشروعك.</p>
+      <div class="opts" data-name="service">
+        <button type="button" class="opt" data-v="تسويق رقمي"><svg viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14"/></svg><span><b>تسويق رقمي</b><small>إعلانات، سوشال ميديا، محتوى واستراتيجية</small></span></button>
+        <button type="button" class="opt" data-v="موقع وبرمجة"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><span><b>موقع وبرمجة</b><small>موقع، متجر، نظام أو أتمتة</small></span></button>
+        <button type="button" class="opt" data-v="تسويق وبرمجة"><svg viewBox="0 0 24 24"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg><span><b>الاتنين مع بعض</b><small>موقع قوي وتسويق بيجيبله عملاء</small></span></button>
+      </div>
+      <div class="err" data-e="service"></div>
+    </section>
+
+    <!-- 2 -->
+    <section class="step" data-s="2">
+      <h2>شو بالزبط؟</h2><p class="hint">فيك تختار أكتر من وحدة.</p>
+      <div class="grp" id="g-mkt"><p>التسويق</p><div class="chips" data-name="mkt" data-multi>
+        <button type="button" class="chip">إعلانات ممولة</button><button type="button" class="chip">إدارة سوشال ميديا</button><button type="button" class="chip">خطة واستراتيجية تسويق</button><button type="button" class="chip">صناعة محتوى</button><button type="button" class="chip">تحليل وتحسين حملات</button>
+      </div></div>
+      <div class="grp" id="g-dev"><p>البرمجة</p><div class="chips" data-name="dev" data-multi>
+        <button type="button" class="chip">موقع تعريفي</button><button type="button" class="chip">متجر إلكتروني</button><button type="button" class="chip">صفحة هبوط</button><button type="button" class="chip">نظام أو لوحة تحكم</button><button type="button" class="chip">ربط وأتمتة</button><button type="button" class="chip">تطوير موقع موجود</button>
+      </div></div>
+      <div class="err" data-e="needs"></div>
+    </section>
+
+    <!-- 3 -->
+    <section class="step" data-s="3">
+      <h2>خبّرني عن مشروعك</h2><p class="hint">كل ما كانت التفاصيل أوضح، كانت الخطة أدق.</p>
+      <div class="field"><label for="biz">اسم المشروع أو الشركة <span class="req">*</span></label><input id="biz" name="biz" autocomplete="organization"><div class="err" data-e="biz"></div></div>
+      <div class="field"><label for="field">مجال المشروع <span class="req">*</span></label>
+        <select id="field" name="field"><option value="">اختار المجال</option><option>مطعم أو كافيه</option><option>متجر وتجارة</option><option>خدمات وشركات</option><option>عيادة أو صحة</option><option>تعليم وتدريب</option><option>عقارات</option><option>مشروع جديد / فكرة</option><option>غير ذلك</option></select><div class="err" data-e="field"></div></div>
+      <div class="field"><label for="link">رابط الموقع أو حساب إنستغرام <span class="opt-l">(اختياري)</span></label><input id="link" name="link" class="ltr" inputmode="url" placeholder="instagram.com/..."></div>
+      <div class="field"><label for="goal">شو الهدف اللي بدك توصله؟ <span class="req">*</span></label><textarea id="goal" name="goal" placeholder="مثلاً: بدي أزيد الطلبات أونلاين، أو بدي موقع يعرض خدماتي ويجيبلي استفسارات"></textarea><div class="err" data-e="goal"></div></div>
+    </section>
+
+    <!-- 4 -->
+    <section class="step" data-s="4">
+      <h2>الميزانية والوقت</h2><p class="hint">تقريباً، لحتى اقترحلك الحل الأنسب.</p>
+      <div class="grp"><p>الميزانية التقريبية <span style="color:var(--g)">*</span></p><div class="chips" data-name="budget">
+        <button type="button" class="chip">أقل من 300$</button><button type="button" class="chip">300$ – 1,000$</button><button type="button" class="chip">1,000$ – 3,000$</button><button type="button" class="chip">أكتر من 3,000$</button><button type="button" class="chip">مش متأكد بعد</button>
+      </div><div class="err" data-e="budget"></div></div>
+      <div class="grp"><p>إمتى بدك تبلّش؟ <span style="color:var(--g)">*</span></p><div class="chips" data-name="when">
+        <button type="button" class="chip">بأسرع وقت</button><button type="button" class="chip">خلال شهر</button><button type="button" class="chip">بعد كم شهر</button><button type="button" class="chip">بس عم استكشف</button>
+      </div><div class="err" data-e="when"></div></div>
+    </section>
+
+    <!-- 5 -->
+    <section class="step" data-s="5">
+      <h2>كيف أتواصل معك؟</h2><p class="hint">معلوماتك بتضل عندي، وما بتنشارك مع حدا.</p>
+      <div class="field"><label for="name">الاسم الكامل <span class="req">*</span></label><input id="name" name="name" autocomplete="name"><div class="err" data-e="name"></div></div>
+      <div class="row2">
+        <div class="field"><label for="phone">رقم واتساب <span class="req">*</span></label><input id="phone" name="phone" class="ltr" inputmode="tel" autocomplete="tel" placeholder="+90 5xx xxx xx xx"><div class="err" data-e="phone"></div></div>
+        <div class="field"><label for="email">الإيميل <span class="req">*</span></label><input id="email" name="email" class="ltr" type="email" inputmode="email" autocomplete="email" placeholder="name@email.com"><div class="err" data-e="email"></div></div>
+      </div>
+      <div class="grp"><p>طريقة التواصل المفضلة</p><div class="chips" data-name="contact">
+        <button type="button" class="chip" aria-pressed="true">واتساب</button><button type="button" class="chip">اتصال</button><button type="button" class="chip">إيميل</button>
+      </div></div>
+    </section>
+
+    <!-- 6 review -->
+    <section class="step" data-s="6">
+      <h2>راجع طلبك</h2><p class="hint">إذا كل شي صح، اكبس «إرسال الطلب».</p>
+      <dl class="sum" id="sum"></dl>
+      <div class="err" id="senderr"></div>
+    </section>
+
+    <!-- done -->
+    <section class="step" data-s="7">
+      <div class="done">
+        <div class="seal"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h2>وصلني طلبك، شكراً إلك</h2>
+        <p class="hint" style="margin:6px 0 0">برجعلك بأقرب وقت بخطة مبدئية لمشروعك.</p>
+        <a class="btn pri wabtn" id="wa" href="#" target="_blank" rel="noopener">كمّل المحادثة عالواتساب</a>
+        <p class="note">إذا ما انفتح الواتساب، راسلني على <span class="ltr" style="display:inline-block">+90 535 657 79 92</span></p>
+      </div>
+    </section>
+
+    <div class="nav" id="nav">
+      <button type="button" class="btn sec" id="back">رجوع</button>
+      <button type="submit" class="btn pri" id="next">التالي</button>
+    </div>
+  </form>
+
+  <div class="trust"><span>تسويق رقمي</span><span>مواقع وبرمجة</span><span>UX/UI</span></div>
+</div>
+
+<script>
+{
+  // ضع هون رابط Google Apps Script (Web app) لحتى تنحفظ الطلبات بالجدول
+  const SHEET_URL = 'https://script.google.com/macros/s/AKfycbx-s-N1DSFoXuDvKN_0kHuA7yThtzz9VHKq0dufum1Hq8c0C02ynP51N-nF2aVeUrA/exec';
+  const WA = '905356577992';
+  const TOTAL = 6;
+  const f = document.getElementById('f');
+  const steps = [...f.querySelectorAll('.step')];
+  const prog = document.getElementById('prog');
+  const stepn = document.getElementById('stepn');
+  const back = document.getElementById('back');
+  const next = document.getElementById('next');
+  const nav = document.getElementById('nav');
+  let cur = 1;
+  prog.innerHTML = Array.from({length: TOTAL}, () => '<i></i>').join('');
+
+  // اختيار الكروت والكبسولات
+  f.querySelectorAll('[data-name]').forEach(g => {
+    const multi = g.hasAttribute('data-multi');
+    g.querySelectorAll('button').forEach(b => {
+      if (!b.hasAttribute('aria-pressed')) b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', () => {
+        if (multi) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+        else g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+        clearErr(g.dataset.name); clearErr('needs');
+        if (g.dataset.name === 'service') setTimeout(() => go(1), 180);
+      });
+    });
+  });
+  const picked = n => [...f.querySelectorAll(`[data-name="${n}"] [aria-pressed="true"]`)].map(b => b.dataset.v || b.textContent.trim());
+  const val = id => document.getElementById(id).value.trim();
+  const err = (k, m) => { const e = f.querySelector(`[data-e="${k}"]`); if (e) e.textContent = m; const i = document.getElementById(k); if (i) i.classList.add('bad'); };
+  function clearErr(k){ const e = f.querySelector(`[data-e="${k}"]`); if (e) e.textContent = ''; const i = document.getElementById(k); if (i) i.classList.remove('bad'); }
+  f.querySelectorAll('input,select,textarea').forEach(i => i.addEventListener('input', () => clearErr(i.id)));
+
+  function showGroups(){
+    const s = picked('service')[0] || '';
+    document.getElementById('g-mkt').hidden = s === 'موقع وبرمجة';
+    document.getElementById('g-dev').hidden = s === 'تسويق رقمي';
+  }
+
+  function check(n){
+    let ok = true;
+    if (n === 1 && !picked('service').length){ err('service','اختار وحدة لحتى نكمّل'); ok = false; }
+    if (n === 2 && !picked('mkt').length && !picked('dev').length){ err('needs','اختار شي واحد على الأقل'); ok = false; }
+    if (n === 3){
+      if (!val('biz')){ err('biz','اكتب اسم المشروع'); ok = false; }
+      if (!val('field')){ err('field','اختار المجال'); ok = false; }
+      if (val('goal').length < 8){ err('goal','اكتب جملة قصيرة عن هدفك'); ok = false; }
+    }
+    if (n === 4){
+      if (!picked('budget').length){ err('budget','اختار الميزانية التقريبية'); ok = false; }
+      if (!picked('when').length){ err('when','اختار الوقت المناسب'); ok = false; }
+    }
+    if (n === 5){
+      if (val('name').length < 2){ err('name','اكتب اسمك'); ok = false; }
+      if (val('phone').replace(/\D/g,'').length < 8){ err('phone','اكتب رقم واتساب صحيح مع رمز البلد'); ok = false; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email'))){ err('email','اكتب إيميل صحيح'); ok = false; }
+    }
+    if (!ok){ const b = steps[n-1].querySelector('.bad,.err:not(:empty)'); if (b) b.scrollIntoView({block:'center',behavior:'smooth'}); }
+    return ok;
+  }
+
+  function data(){
+    return {
+      'الخدمة': picked('service')[0] || '',
+      'التسويق': picked('mkt').join('، '),
+      'البرمجة': picked('dev').join('، '),
+      'المشروع': val('biz'),
+      'المجال': val('field'),
+      'الرابط': val('link'),
+      'الهدف': val('goal'),
+      'الميزانية': picked('budget')[0] || '',
+      'البداية': picked('when')[0] || '',
+      'الاسم': val('name'),
+      'واتساب': val('phone'),
+      'الإيميل': val('email'),
+      'التواصل': picked('contact')[0] || 'واتساب'
+    };
+  }
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  function render(){
+    steps.forEach(s => s.classList.toggle('show', +s.dataset.s === cur));
+    [...prog.children].forEach((i, k) => i.classList.toggle('on', k < Math.min(cur, TOTAL)));
+    stepn.textContent = cur <= TOTAL ? `الخطوة ${cur} من ${TOTAL}` : 'تم الإرسال';
+    back.hidden = !(cur > 1 && cur <= TOTAL);
+    next.textContent = cur === TOTAL ? 'إرسال الطلب' : 'التالي';
+    nav.hidden = cur > TOTAL;
+    if (cur === 2) showGroups();
+    if (cur === TOTAL){
+      document.getElementById('sum').innerHTML = Object.entries(data()).filter(([,v]) => v)
+        .map(([k,v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+    }
+  }
+
+  function go(d){
+    if (d > 0 && !check(cur)) return;
+    cur = Math.max(1, Math.min(TOTAL + 1, cur + d));
+    render();
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+
+  async function send(){
+    const d = data();
+    next.disabled = true; next.textContent = 'عم يرسل…';
+    const msg = 'مرحبا معاذ، بدي استشارة لمشروعي 👋\n\n' + Object.entries(d).filter(([,v]) => v).map(([k,v]) => `• ${k}: ${v}`).join('\n');
+    document.getElementById('wa').href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+    if (SHEET_URL){
+      try {
+        const body = new URLSearchParams({...d, 'التاريخ': new Date().toLocaleString('en-GB')});
+        await fetch(SHEET_URL, {method:'POST', mode:'no-cors', body});
+      } catch (e) { /* الواتساب بيضل شغال حتى لو الجدول ما وصل */ }
+    }
+    next.disabled = false;
+    cur = TOTAL + 1; render();
+  }
+
+  f.addEventListener('submit', e => { e.preventDefault(); if (cur === TOTAL) send(); else go(1); });
+  back.addEventListener('click', () => go(-1));
+  render();
+}
+</script>
+</body>
+</html>
