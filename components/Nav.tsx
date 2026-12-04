@@ -7,6 +7,7 @@ import { Brand } from "./Brand";
 import { SocialLinks } from "./Social";
 import { ServiceIcon } from "./ServiceIcon";
 import { servicesIn, serviceHref, serviceUi } from "@/lib/services";
+import { PortalMenu } from "./PortalMenu";
 
 const ICONS: Record<string, React.ReactNode> = {
   megaphone: (
@@ -115,7 +116,8 @@ export function Nav({ lang, home = true, switchHref }: { lang: Lang; home?: bool
   }, [n.links]);
 
   return (
-    <header className={`nav-wrap${open ? " is-open" : ""}`}>
+    <>
+    <header className={`nav-wrap${open ? " pm-on" : ""}`}>
       <nav aria-label={n.aria} className="nav">
         <a href={home ? "#top" : t.path} aria-label={n.home} onClick={close} className="brand-capsule">
           <Brand />
@@ -210,5 +212,7 @@ export function Nav({ lang, home = true, switchHref }: { lang: Lang; home?: bool
         </div>
       </nav>
     </header>
+    <PortalMenu lang={lang} open={open} active={active} h={h} go={go} close={close} />
+    </>
   );
 }
