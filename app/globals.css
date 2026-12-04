@@ -2823,3 +2823,58 @@ html[dir="ltr"] .nav__dd:focus-within .nav__dd-panel { transform: translateX(-50
   .pm, .pm--open, .pm-rv, .pm__ft, .pm__wm, .pm__sub, .pm__sub li { transition-duration: 0.01s !important; transition-delay: 0s !important; }
   .pm__av, .pm__av img, .pm__qa a.is-hot::after, .pm__wa::after { animation: none; }
 }
+
+/* ---------- site-wide motion + accents matching the golden-portal menu ---------- */
+html.mt-js [data-rv] {
+  opacity: 0; transform: translateY(26px); filter: blur(8px);
+  transition: opacity 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.7s;
+  transition-delay: calc(var(--i, 0) * 0.07s);
+}
+html.mt-js [data-rv].is-in { opacity: 1; transform: none; filter: none; }
+
+/* gold words in headings: same light-to-gold gradient as the menu */
+.h2 .gold, .svc-hero__title .gold, .hero h1 .gold {
+  background: linear-gradient(180deg, #fff4c2, #f5d77a 45%, #d4af37);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* numbered sections on the home page, like the menu's 01 02 03 */
+main.home { counter-reset: sec; }
+main.home > .section { counter-increment: sec; }
+main.home > .section .section-head .eyebrow::before {
+  content: counter(sec, decimal-leading-zero);
+  display: inline-block; margin-inline-end: 10px; padding-inline-end: 10px;
+  border-inline-end: 1px solid rgba(212, 175, 55, 0.45);
+  font-variant-numeric: tabular-nums; direction: ltr;
+}
+
+/* faint gold grid in the top corner of each section, like the open menu */
+.section::after {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(212, 175, 55, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(212, 175, 55, 0.06) 1px, transparent 1px);
+  background-size: 34px 34px;
+  -webkit-mask-image: radial-gradient(60% 45% at 100% 0, #000, transparent 75%);
+  mask-image: radial-gradient(60% 45% at 100% 0, #000, transparent 75%);
+}
+html[dir="ltr"] .section::after {
+  -webkit-mask-image: radial-gradient(60% 45% at 0 0, #000, transparent 75%);
+  mask-image: radial-gradient(60% 45% at 0 0, #000, transparent 75%);
+}
+
+/* the light sweep from the menu's WhatsApp button, on every gold button */
+.btn--gold { position: relative; overflow: hidden; isolation: isolate; }
+.btn--gold::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.45) 50%, transparent 65%);
+  transform: translateX(-120%); animation: pmSweepAll 3.6s 1.5s infinite;
+}
+@keyframes pmSweepAll { 35%, 100% { transform: translateX(120%); } }
+
+/* cards light up a gold edge on hover, like the menu items */
+.card { transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s; }
+@media (hover: hover) {
+  .card:hover { border-color: rgba(212, 175, 55, 0.45); box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.12), 0 18px 40px rgba(0, 0, 0, 0.35); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn--gold::after { animation: none; }
+}

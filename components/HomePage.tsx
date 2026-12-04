@@ -33,7 +33,7 @@ export function HomePage({ t }: { t: Dict }) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([jsonLd, faqLd]) }} />
       <Nav lang={t.lang} />
-      <main>
+      <main className="home">
         <Hero t={t} />
         <Marketing lang={t.lang} />
         <Leak t={t} />
