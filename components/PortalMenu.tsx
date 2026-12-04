@@ -129,6 +129,7 @@ export function PortalMenu({ lang, open, active, h, go, close }: {
             </a>
           ))}
         </div>
+        <a href="/tools" className="pm__tools pm-rv" style={d()}>{lang === "ar" ? "كل الأدوات والهدايا المجانية ←" : "All free tools & gifts →"}</a>
 
         <a className="pm__peek pm-rv" style={d()} href={projectsHref(lang)}>
           <Image src="/projects/abaq-1.webp" alt="" width={86} height={110} />

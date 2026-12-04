@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>حاسبة نقطة التعادل للإعلانات · MUAZ TECH</title>
+<meta name="description" content="حط سعر منتجك وتكلفته، واعرف أعلى تكلفة عميل بتقدر تدفعها على الإعلان قبل ما تخسر.">
+<meta property="og:title" content="حاسبة نقطة التعادل للإعلانات · MUAZ TECH </>">
+<meta property="og:image" content="/og.jpg">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="icon" href="/favicon.ico">
+<style>
+@font-face{font-family:'IBM Plex Sans Arabic';font-weight:400;font-display:swap;src:url(/fonts/plex-arabic-400.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'IBM Plex Sans Arabic';font-weight:400;font-display:swap;src:url(/fonts/plex-latin-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans Arabic';font-weight:500;font-display:swap;src:url(/fonts/plex-arabic-500.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'IBM Plex Sans Arabic';font-weight:500;font-display:swap;src:url(/fonts/plex-latin-500.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans Arabic';font-weight:700;font-display:swap;src:url(/fonts/plex-arabic-700.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'IBM Plex Sans Arabic';font-weight:700;font-display:swap;src:url(/fonts/plex-latin-700.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
+<style>
+:root{--bg:#0b0b0d;--ink:#f4f1ea;--mut:#a39f95;--line:rgba(255,255,255,.11);--g:#d4af37;--g2:#f5d77a;--g3:#b8901f}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg)}
+body{color:var(--ink);font:15px/1.6 'IBM Plex Sans Arabic',sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;background:radial-gradient(700px 500px at 90% -10%,rgba(212,175,55,.16),transparent 60%),radial-gradient(600px 500px at -10% 110%,rgba(212,175,55,.1),transparent 60%),var(--bg);min-height:100vh}
+.wrap{max-width:560px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(36px + env(safe-area-inset-bottom))}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{direction:ltr;font-weight:700;font-size:17px;letter-spacing:.3px;color:#fff;text-decoration:none}.logo i{font-style:normal;color:var(--g)}
+.back{font-size:13px;color:var(--g2);text-decoration:none;border:1px solid rgba(212,175,55,.4);padding:5px 14px;border-radius:30px}
+h1{font-size:26px;line-height:1.25;margin:22px 0 6px;background:linear-gradient(180deg,#fff 30%,var(--g2) 80%,var(--g));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mut);margin:0 0 18px;font-size:14px}
+.card{border-radius:22px;padding:16px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(245,215,122,.22);margin-bottom:12px}
+.card h2{font-size:15px;margin:0 0 12px;color:var(--g2)}
+label{display:block;font-size:13px;color:var(--mut);margin:0 0 6px}
+.f{margin-bottom:14px}.f:last-child{margin-bottom:0}
+input[type=number]{width:100%;height:46px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:#fff;font:500 16px 'IBM Plex Sans Arabic',sans-serif;padding:0 14px;direction:ltr;text-align:right}
+input:focus{outline:none;border-color:var(--g)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{flex:1 1 auto;min-height:44px;padding:0 14px;border-radius:30px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:500 14px 'IBM Plex Sans Arabic',sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{border-color:var(--g);background:rgba(212,175,55,.14);color:var(--g2)}
+.chip:focus-visible{outline:2px solid var(--g2)}
+.ex{display:inline-block;font-size:11px;color:#0b0b0d;background:var(--g2);border-radius:10px;padding:0 8px;margin-inline-start:6px;vertical-align:2px}
+.note{font-size:12px;color:var(--mut);margin:8px 0 0}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:30px;text-decoration:none;font:700 15px 'IBM Plex Sans Arabic',sans-serif;border:0;cursor:pointer;width:100%}
+.btn.gold{color:#0b0b0d;background:linear-gradient(180deg,var(--g2),var(--g) 60%,var(--g3));box-shadow:0 10px 30px rgba(212,175,55,.3)}
+.btn.ghost{color:var(--g2);background:transparent;border:1px solid rgba(212,175,55,.45);margin-top:10px}
+.foot{text-align:center;color:var(--mut);font-size:12px;margin-top:24px}
+@media (prefers-reduced-motion:no-preference){.card{animation:up .5s both}.card:nth-child(2){animation-delay:.06s}.card:nth-child(3){animation-delay:.12s}@keyframes up{from{opacity:0;transform:translateY(10px)}}}
+svg.l{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.out{position:sticky;top:8px;z-index:3;border-color:rgba(212,175,55,.45);background:linear-gradient(160deg,rgba(40,33,14,.94),rgba(14,14,16,.96));backdrop-filter:blur(12px)}
+.big{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.big span{font-size:14px}
+.big b{font-size:34px;line-height:1.1;direction:ltr;background:linear-gradient(180deg,#fff4c2,var(--g2) 45%,var(--g));-webkit-background-clip:text;background-clip:text;color:transparent}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.grid div{border-radius:14px;padding:8px 10px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.grid small{display:block;font-size:12px;color:var(--mut)}
+.grid b{font-size:16px;direction:ltr;display:inline-block}
+.bar{height:12px;border-radius:8px;background:rgba(255,255,255,.07);overflow:hidden;display:flex;margin-top:12px}
+.bar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:var(--mut);margin-top:6px}
+.legend span::before{content:'';display:inline-block;width:8px;height:8px;border-radius:2px;margin-inline-end:4px;background:var(--c)}
+.how{font-size:13px;color:var(--mut);line-height:1.8}
+.how b{color:var(--ink)}
+.neg b{background:none;-webkit-text-fill-color:#cfc8b6;color:#cfc8b6}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top">
+    <a class="logo" href="/"><i>M</i>UAZ <i>T</i>ECH <i>&lt;/&gt;</i></a>
+    <a class="back" href="/tools">كل الأدوات</a>
+  </div>
+  <h1>قديش فيك تدفع على العميل؟</h1>
+  <p class="lead">حط سعر منتجك وتكاليفه، وبتعرف أعلى تكلفة عميل من الإعلان قبل ما تبلّش تخسر. الحساب كله من أرقامك إنت.</p>
+
+  <section class="card out" aria-live="polite" id="out">
+    <div class="big"><span>أعلى تكلفة عميل للتعادل</span><b id="be">$0</b></div>
+    <div class="grid">
+      <div><small>ربحك من الطلب قبل الإعلان</small><b id="m">$0</b></div>
+      <div><small>إذا بدك تربح <span id="tp">20</span>% من السعر</small><b id="tg">$0</b></div>
+      <div><small>كل دولار إعلان لازم يرجّع (تعادل)</small><b id="ro">0</b></div>
+      <div><small>هامش الربح</small><b id="mp">0%</b></div>
+    </div>
+    <div class="bar" id="bar"></div>
+    <div class="legend"><span style="--c:#6b6458">تكلفة المنتج</span><span style="--c:#8a7a55">مصاريف الطلب</span><span style="--c:#a08a4a">عمولة الدفع</span><span style="--c:#f5d77a">بيضل لإعلانك وربحك</span></div>
+  </section>
+
+  <section class="card">
+    <h2>أرقام منتجك</h2>
+    <div class="two">
+      <div class="f"><label for="pr">سعر البيع ($)</label><input id="pr" type="number" inputmode="decimal" min="0" value="100"></div>
+      <div class="f"><label for="co">تكلفة المنتج ($)</label><input id="co" type="number" inputmode="decimal" min="0" value="45"></div>
+      <div class="f"><label for="ex">شحن وتغليف للطلب ($)</label><input id="ex" type="number" inputmode="decimal" min="0" value="8"></div>
+      <div class="f"><label for="fee">عمولة الدفع %</label><input id="fee" type="number" inputmode="decimal" min="0" step="0.1" value="3"></div>
+    </div>
+    <div class="f"><label for="pf">الربح اللي بدك ياه بعد الإعلان (% من السعر)</label><input id="pf" type="number" inputmode="decimal" min="0" value="20"></div>
+    <p class="note">الأرقام الموجودة <b style="color:var(--g2)">مثال</b> للبداية. حط أرقام منتجك.</p>
+  </section>
+
+  <section class="card how">
+    <h2>كيف بتنحسب؟</h2>
+    <p><b>ربح الطلب</b> = السعر − تكلفة المنتج − الشحن − عمولة الدفع.</p>
+    <p><b>أعلى تكلفة عميل</b> = ربح الطلب. إذا دفعت عالإعلان أكتر منه لتجيب طلب واحد، عم تخسر حتى لو عم تبيع.</p>
+    <p><b>العائد المطلوب</b> = السعر ÷ ربح الطلب: كل دولار بتصرفه لازم يجيب هالقد مبيعات لتتعادل.</p>
+    <p>الحساب ما بيشمل المصاريف الثابتة (إيجار، رواتب)، فخلي هامش أمان.</p>
+  </section>
+
+  <a class="btn gold" href="/consultation">بدك خطة إعلانات على أرقامك؟ اطلب استشارة</a>
+  <p class="foot">MUAZ TECH &lt;/&gt; · تسويق رقمي وبرمجة</p>
+</main>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const v = id => Math.max(0, parseFloat($(id).value) || 0);
+  const $f = n => (n < 0 ? '−$' : '$') + Math.abs(n).toLocaleString('en-US', {maximumFractionDigits: 2});
+  const calc = () => {
+    const p = v('pr'), c = v('co'), e = v('ex'), fee = p * v('fee') / 100, pf = v('pf');
+    const m = p - c - e - fee, tg = m - p * pf / 100;
+    $('be').textContent = $f(m); $('m').textContent = $f(m);
+    $('tp').textContent = pf; $('tg').textContent = tg > 0 ? $f(tg) : 'ما بيوصل';
+    $('ro').textContent = m > 0 ? '$' + (p / m).toFixed(2) : '—';
+    $('mp').textContent = p ? Math.round(m / p * 100) + '%' : '0%';
+    $('out').classList.toggle('neg', m <= 0);
+    const w = x => p ? Math.max(0, x / p * 100) : 0;
+    $('bar').innerHTML = [[c, '#6b6458'], [e, '#8a7a55'], [fee, '#a08a4a'], [Math.max(m, 0), '#f5d77a']].map(([x, col]) => `<i style="width:${w(x)}%;background:${col}"></i>`).join('');
+  };
+  document.querySelectorAll('input').forEach(i => i.addEventListener('input', calc)); calc();
+}
+</script>
+</body>
+</html>
