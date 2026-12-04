@@ -1,0 +1,18 @@
+/* MUAZ TECH: shared motion for standalone pages, matching the site's golden-portal menu */
+html.mt-js main,html.mt-js .wrap{animation:mtPortal .8s cubic-bezier(.7,0,.2,1) both}
+@keyframes mtPortal{from{clip-path:circle(0 at 100% 0)}to{clip-path:circle(150% at 100% 0)}}
+html[dir=ltr].mt-js main{animation-name:mtPortalL}
+@keyframes mtPortalL{from{clip-path:circle(0 at 0 0)}to{clip-path:circle(150% at 0 0)}}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(212,175,55,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(212,175,55,.06) 1px,transparent 1px);background-size:34px 34px;
+  -webkit-mask-image:radial-gradient(70% 45% at 100% 0,#000,transparent 75%);mask-image:radial-gradient(70% 45% at 100% 0,#000,transparent 75%)}
+main,.wrap{position:relative;z-index:1}
+html.mt-js [data-rv]{opacity:0;transform:translateY(22px);filter:blur(8px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1),filter .7s;transition-delay:calc(var(--rvi,0)*.07s)}
+html.mt-js [data-rv].is-in{opacity:1;transform:none;filter:none}
+html.mt-js .mt-first{animation:mtUp .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.35s + var(--rvi,0)*.07s)}
+@keyframes mtUp{from{opacity:0;transform:translateY(22px);filter:blur(8px)}}
+.mt-sweep{position:relative;overflow:hidden;isolation:isolate}
+.mt-sweep::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-120%);animation:mtSweep 3.6s 1.5s infinite}
+@keyframes mtSweep{35%,100%{transform:translateX(120%)}}
+.mt-gold{background:linear-gradient(180deg,#fff4c2,#f5d77a 45%,#d4af37);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media (prefers-reduced-motion:reduce){html.mt-js main,html.mt-js .wrap,html.mt-js .mt-first,.mt-sweep::after{animation:none}html.mt-js [data-rv]{opacity:1;transform:none;filter:none}}
