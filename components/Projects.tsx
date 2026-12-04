@@ -89,7 +89,7 @@ function CalendarMock({ label }: { label: string }) {
   );
 }
 
-const FEATURED: ProjectId[] = ["abaq", "chicken", "hayat"];
+const FEATURED: ProjectId[] = ["abaq"];
 
 
 /** featured: home page shows 3 projects + a link to the full /projects page */
@@ -117,7 +117,7 @@ export function Projects({ lang, featured = false }: { lang: Lang; featured?: bo
           ))}
         </div>}
 
-        <div className="grid projects-grid">
+        <div className="grid projects-grid" style={featured ? { gridTemplateColumns: "minmax(0, 1fr)", maxWidth: 560, marginInline: "auto" } : undefined}>
           {shown.map((m) => {
             const p = P.items[m.id];
             return (
@@ -159,14 +159,7 @@ export function Projects({ lang, featured = false }: { lang: Lang; featured?: bo
               </article>
             );
           })}
-          {featured ? (
-          <a className="project project--cta" href={projectsHref(lang)}>
-            <span className="project--cta__code" aria-hidden="true" dir="ltr">&lt;/&gt;</span>
-            <h3>{P.all.title}</h3>
-            <p>{P.all.text.replace("{n}", String(PROJECTS.length))}</p>
-            <span className="btn btn--gold" style={{ minHeight: 52, fontSize: 16 }}>{P.all.button}</span>
-          </a>
-          ) : (
+          {featured ? null : (
           <a className="project project--cta" href={waLink(P.cta.msg)} target="_blank" rel="noopener noreferrer">
             <span className="project--cta__code" aria-hidden="true" dir="ltr">&lt;/&gt;</span>
             <h3>{P.cta.title}</h3>
@@ -175,6 +168,14 @@ export function Projects({ lang, featured = false }: { lang: Lang; featured?: bo
           </a>
           )}
         </div>
+
+        {featured && (
+          <div style={{ display: "flex", justifyContent: "center", marginTop: 20 }}>
+            <a className="btn btn--gold" href={projectsHref(lang)} style={{ minHeight: 52, fontSize: 16, paddingInline: 28 }}>
+              {P.all.button.replace("{n}", String(PROJECTS.length))}
+            </a>
+          </div>
+        )}
 
       </div>
     </section>
