@@ -17,6 +17,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       { url: languages.en, lastModified: now, changeFrequency: "monthly", priority: 0.7, alternates: { languages } },
     );
   }
+  const proj = { ar: `${site.url}/projects`, en: `${site.url}/en/projects` };
+  pages.push(
+    { url: proj.ar, lastModified: now, changeFrequency: "monthly", priority: 0.8, alternates: { languages: proj } },
+    { url: proj.en, lastModified: now, changeFrequency: "monthly", priority: 0.7, alternates: { languages: proj } },
+  );
   const blog = { ar: `${site.url}/blog`, en: `${site.url}/en/blog` };
   pages.push(
     { url: blog.ar, lastModified: now, changeFrequency: "weekly", priority: 0.8, alternates: { languages: blog } },

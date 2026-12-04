@@ -43,7 +43,7 @@ export function HomePage({ t }: { t: Dict }) {
         <Services t={t} />
         <Dev t={t} />
         <UxUi t={t} />
-        <Projects lang={t.lang} />
+        <Projects lang={t.lang} featured />
         <Library t={t} />
         <BlogTeaser lang={t.lang} />
         <Faq t={t} />
