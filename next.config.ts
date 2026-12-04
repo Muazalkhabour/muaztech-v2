@@ -10,6 +10,10 @@ const nextConfig: NextConfig = {
       { source: "/checkup", destination: "/checkup.html" },
       { source: "/cost", destination: "/cost.html" },
       { source: "/guide", destination: "/guide.html" },
+      { source: "/tools", destination: "/tools.html" },
+      { source: "/gifts", destination: "/gifts.html" },
+      { source: "/wa-link", destination: "/wa-link.html" },
+      { source: "/break-even", destination: "/break-even.html" },
     ];
   },
 };
