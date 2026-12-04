@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { dicts, type Dict, type Lang } from "@/lib/dict";
 import { waLink } from "@/lib/site";
+import { projectsHref } from "@/lib/projectsHref";
 
 type ProjectId = keyof Dict["projects"]["items"];
 
@@ -88,10 +89,16 @@ function CalendarMock({ label }: { label: string }) {
   );
 }
 
-export function Projects({ lang }: { lang: Lang }) {
+const FEATURED: ProjectId[] = ["abaq"];
+
+
+/** featured: home page shows 3 projects + a link to the full /projects page */
+export function Projects({ lang, featured = false }: { lang: Lang; featured?: boolean }) {
   const P = dicts[lang].projects;
   const [kind, setKind] = useState<"all" | "systems" | "sites">("all");
-  const shown = PROJECTS.filter((m) => kind === "all" || m.kind === kind);
+  const shown = featured
+    ? FEATURED.map((id) => PROJECTS.find((m) => m.id === id)!).filter(Boolean)
+    : PROJECTS.filter((m) => kind === "all" || m.kind === kind);
   return (
     <section id="projects" className="section">
       <div className="section__inner">
@@ -101,16 +108,16 @@ export function Projects({ lang }: { lang: Lang }) {
           <p className="lead">{P.lead}</p>
         </div>
 
-        <div className="proj-filter" role="group" aria-label={P.eyebrow}>
+        {!featured && <div className="proj-filter" role="group" aria-label={P.eyebrow}>
           {(["all", "systems", "sites"] as const).map((k) => (
             <button key={k} type="button" aria-pressed={kind === k} className={`mk-goal${kind === k ? " is-on" : ""}`}
               onClick={() => setKind(k)}>
               {k === "all" ? P.filterAll : P.filters[k]}
             </button>
           ))}
-        </div>
+        </div>}
 
-        <div className="grid projects-grid">
+        <div className="grid projects-grid" style={featured ? { gridTemplateColumns: "minmax(0, 1fr)", maxWidth: 560, marginInline: "auto" } : undefined}>
           {shown.map((m) => {
             const p = P.items[m.id];
             return (
@@ -152,13 +159,23 @@ export function Projects({ lang }: { lang: Lang }) {
               </article>
             );
           })}
+          {featured ? null : (
           <a className="project project--cta" href={waLink(P.cta.msg)} target="_blank" rel="noopener noreferrer">
             <span className="project--cta__code" aria-hidden="true" dir="ltr">&lt;/&gt;</span>
             <h3>{P.cta.title}</h3>
             <p>{P.cta.text}</p>
             <span className="btn btn--gold" style={{ minHeight: 52, fontSize: 16 }}>{P.cta.button}</span>
           </a>
+          )}
         </div>
+
+        {featured && (
+          <div style={{ display: "flex", justifyContent: "center", marginTop: 20 }}>
+            <a className="btn btn--gold" href={projectsHref(lang)} style={{ minHeight: 52, fontSize: 16, paddingInline: 28 }}>
+              {P.all.button.replace("{n}", String(PROJECTS.length))}
+            </a>
+          </div>
+        )}
 
       </div>
     </section>
