@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Motion } from "@/components/Motion";
 import { IBM_Plex_Sans_Arabic } from "next/font/google";
 import { dicts, type Lang } from "@/lib/dict";
 import { site } from "@/lib/site";
@@ -55,7 +56,7 @@ export function HtmlShell({ lang, children }: { lang: Lang; children: React.Reac
   const t = dicts[lang];
   return (
     <html lang={t.lang} dir={t.dir} className={plex.variable}>
-      <body>{children}</body>
+      <body>{children}<Motion /></body>
     </html>
   );
 }
